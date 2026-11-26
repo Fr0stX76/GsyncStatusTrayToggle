@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Build and test
         shell: cmd
-        # Same commands as the README; any warning fails the build.
+        # Same commands as docs/ADVANCED.md; any warning fails the build.
         run: |
           set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
           set "VC_TOOLS=Microsoft.VisualStudio.Component.VC.Tools.x86.x64"

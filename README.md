@@ -1,135 +1,95 @@
 # GsyncStatusTrayToggle
 
-A Windows tray app that shows the NVIDIA G-SYNC state and turns it on or off with one click.
+**Turn NVIDIA G-SYNC on or off from the Windows notification area, with one click or from the command line, on Windows 10 and 11.**
 
-Not affiliated with NVIDIA.
+GsyncStatusTrayToggle is a free, open-source app that shows the G-SYNC state in its icon. One click turns G-SYNC on or off, the same way the NVIDIA Control Panel does, and its menu allows or disallows G-SYNC on each display.
 
-## Features
+<img src="images/menu.png" width="200" align="top" alt="Tray menu: Fullscreen, Fullscreen + Windowed, Allow G-SYNC with the Q90A display checked, Start with Windows, then Exit"> <img src="images/tray-icons.png" width="160" align="top" alt="Tray icon on a dark and a light taskbar: G-SYNC Off, Fullscreen, and Fullscreen + Windowed">
 
-- Tray icon shows the current state: Off, Fullscreen or Fullscreen + Windowed.
-- One-click toggle that follows the NVIDIA Control Panel's sequence.
-- Stays in sync with changes made in the NVIDIA Control Panel or other tools.
-- Allows or disallows G-SYNC for each display model, like **Enable settings for the selected display model** in the NVIDIA Control Panel.
-- Command line support.
+## What it does
 
-| | Off | Fullscreen | Fullscreen + Windowed |
-| --- | :---: | :---: | :---: |
-| Dark taskbar | <img src="images/off-dark.png" width="64" alt="Off"> | <img src="images/fullscreen-dark.png" width="64" alt="Fullscreen"> | <img src="images/windowed-dark.png" width="64" alt="Fullscreen + Windowed"> |
-| Light taskbar | <img src="images/off-light.png" width="64" alt="Off"> | <img src="images/fullscreen-light.png" width="64" alt="Fullscreen"> | <img src="images/windowed-light.png" width="64" alt="Fullscreen + Windowed"> |
+- Shows the G-SYNC state in the notification area: Off, Fullscreen, or Fullscreen + Windowed, with icons for dark and light taskbars.
+- Turns G-SYNC on or off with one click, in the same order as the NVIDIA Control Panel. The screen blinks once.
+- Switches between Fullscreen and Fullscreen + Windowed from its menu.
+- Allows or disallows G-SYNC on each display model: the "Enable settings for the selected display model" option of the NVIDIA Control Panel, handy when a clean driver install turns it off.
+- Warns in its tooltip when G-SYNC is on but not allowed on a display.
+- Follows changes made in the NVIDIA Control Panel, the NVIDIA app or NVIDIA Profile Inspector.
+- Runs from the command line, for scripts and apps such as [AutoTrigger](https://github.com/Fr0stX76/AutoTrigger).
 
-## Requirements
+## Get started
 
-- Windows 10 version 1607 or later, or Windows 11, 64-bit.
-- An NVIDIA GPU with a G-SYNC or G-SYNC Compatible display.
+1. Download the zip from the [Releases page](https://github.com/Fr0stX76/GsyncStatusTrayToggle/releases), extract it and run `GsyncStatusTrayToggle.exe`. Nothing to install. The app isn't signed, so if SmartScreen warns, choose **More info**, then **Run anyway**.
+2. Left-click the icon to turn G-SYNC on or off.
+3. Right-click it to choose **Fullscreen** or **Fullscreen + Windowed**, allow G-SYNC on a display, or turn on **Start with Windows**.
 
-## Usage
+## Good to know
 
-Download the zip from the Releases page, extract it and run `GsyncStatusTrayToggle.exe`. The program is not signed: if SmartScreen warns, choose **More info**, then **Run anyway**.
+- **G-SYNC must be on to allow or disallow a display.** NVIDIA refuses the change while it is off, so the display lines are grayed out.
+- **Allow G-SYNC** lists the displays that offer VRR, one line per model. A display whose VRR is off in its own menu appears once VRR is turned on there, and keeps the choice made for it.
+- Some TVs keep showing VRR after G-SYNC is disallowed, as with the NVIDIA Control Panel. Games still run at a fixed refresh rate.
+- Turning G-SYNC on or off, or changing the choice for a display, can make the screen go black for about a second.
 
-- **Left-click:** G-SYNC on or off.
-- **Right-click:** Fullscreen, Fullscreen + Windowed, Allow G-SYNC, Start with Windows, Exit.
+## FAQ
 
-<img src="images/menu.png" alt="Tray menu">
+**G-SYNC stopped working after a clean driver install.** The driver can turn G-SYNC off for G-SYNC Compatible displays. Right-click the icon and check your display under **Allow G-SYNC**.
 
-### Allow G-SYNC on a display
+**My TV stays in Game Mode.** ALLM was made for consoles. On a PC, the NVIDIA driver keeps it on by default, so the TV never leaves Game Mode. To fix it:
 
-**Allow G-SYNC** lists the displays that offer VRR, one line per model: identical displays share one line. A checked display can use G-SYNC. This is the same choice as **Enable settings for the selected display model** in the NVIDIA Control Panel, and each one shows the change made in the other.
+1. Set the content type to "Full-screen videos" for the TV: in the NVIDIA app, System > Displays, select the TV at the top, then Content Type; in the NVIDIA Control Panel, "Content type reported to the display". The default is Auto-select.
+2. On the TV, let ALLM switch Game Mode: Auto on Samsung, ALLM on in Game Optimizer on LG.
+3. Turn G-SYNC on only while playing, as in the next question.
 
-- NVIDIA accepts this choice only while G-SYNC is on. The lines are grayed out while it is off.
-- A display whose VRR is off in its own menu is not listed. It appears once VRR is turned on there.
-- When G-SYNC is on but not allowed on a display, the tray tooltip says so.
-- Some displays keep showing VRR in their own menu after G-SYNC is disallowed. The NVIDIA Control Panel gives the same result.
-- Changing the choice can make the display go black for about a second.
+The TV then switches to Game Mode for games and back to its normal picture for everything else. Source: [Doom9](https://forum.doom9.org/showthread.php?t=183175).
 
-### Command line
+**Can G-SYNC be on only while I play?** Yes. Run `GsyncStatusTrayToggle.exe /fs` when a game starts and `/off` when it closes, for example from [AutoTrigger](https://github.com/Fr0stX76/AutoTrigger).
+
+**Does it need administrator rights?** No.
+
+**Does it need the NVIDIA Control Panel or the NVIDIA app?** No. It talks to the NVIDIA driver directly, through NVAPI.
+
+**Does it change my game profiles?** No. It changes only the five G-SYNC settings of the NVIDIA global profile, and the hidden profile that keeps the choice for each display model.
+
+**Why does `/list` print after the prompt?** The app has no console window, so a command prompt doesn't wait for it. Add `| more`: `GsyncStatusTrayToggle.exe /list | more`.
+
+## Command line
 
 | Command | Result |
 | --- | --- |
 | `GsyncStatusTrayToggle.exe /off` | G-SYNC off |
 | `GsyncStatusTrayToggle.exe /fs` | G-SYNC on, fullscreen only |
 | `GsyncStatusTrayToggle.exe /fsw` | G-SYNC on, fullscreen and windowed |
-| `GsyncStatusTrayToggle.exe /allow NAME` | Allow G-SYNC on the display model `NAME` |
-| `GsyncStatusTrayToggle.exe /disallow NAME` | Disallow G-SYNC on the display model `NAME` |
-| `GsyncStatusTrayToggle.exe /list \| more` | List the NVIDIA displays, their model code and their choice |
+| `GsyncStatusTrayToggle.exe /allow NAME` | Allow G-SYNC on a display model |
+| `GsyncStatusTrayToggle.exe /disallow NAME` | Disallow G-SYNC on a display model |
+| `GsyncStatusTrayToggle.exe /list \| more` | List the NVIDIA displays and their choice |
 
-`NAME` is the display name shown by Windows, such as `Q90A`, or its model code from `/list`, such as `SAM713F`. Case does not matter. Put a name with spaces in quotes: `/allow "ASUS MG28U"`. G-SYNC must be on. A display whose VRR is off in its own menu keeps the choice until VRR is turned on there.
+`NAME` is the display name shown by Windows, such as `Q90A`, or its model code from `/list`. Put a name with spaces in quotes.
 
-The program has no console window, so a command prompt does not wait for it: `/list` would print after the next prompt. `| more` makes the prompt wait. In a `.cmd` script, every command waits.
+The full guide, with the exit codes, how the app works under the hood and how to build it: [docs/ADVANCED.md](docs/ADVANCED.md).
 
-```
-Display     Model    G-SYNC       VRR
-Q90A        SAM713F  allowed      available
-ASUS MG28U  ACI28A7  not allowed  not available
-```
+## Lightweight and private
 
-| Exit code | Meaning |
-| --- | --- |
-| 0 | Success |
-| 1 | The G-SYNC lock could not be opened |
-| 2 | Another G-SYNC command is still running |
-| 3 | The G-SYNC lock could not be acquired |
-| 10 | NVAPI could not be initialized (NVIDIA driver missing?) |
-| 11 | The NVIDIA settings could not be opened |
-| 12 | The NVIDIA settings could not be loaded |
-| 13 | The NVIDIA global profile could not be opened |
-| 14 | A G-SYNC setting could not be read, or its value is unknown. Nothing was changed |
-| 15 | NVIDIA rejected the change. Part of it may already be saved |
-| 16 | The NVIDIA settings could not be saved. Part of the change may already be saved |
-| 17 | Saved, but the result could not be confirmed or the displays could not be redrawn |
-| 20 | Internal error |
-| 30 | No active NVIDIA display has this name or model code. Nothing was changed |
-| 31 | Several display models have this name. Use the model code. Nothing was changed |
-| 32 | G-SYNC is off. Nothing was changed |
-| 33 | The displays could not be read, or NVIDIA could not apply the choice to a display |
-| 64 | Invalid arguments |
+- No administrator rights.
+- No network access.
+- Portable: one EXE, nothing to install. The selected mode is stored in `HKCU\Software\GsyncStatusTrayToggle`.
+- Open source, under the MIT license. The build is reproducible: the same source and compiler give the same SHA-256.
 
-`/allow` and `/disallow` also use 10 to 17: 15 when NVIDIA rejects the choice, 16 when it cannot be saved, 17 when the display does not confirm it. Without arguments, the tray exits with 0, with 1 if it cannot start, or with 20.
+## Requirements
 
-### Uninstall
+- Windows 10 version 1607 or later, or Windows 11, 64-bit.
+- An NVIDIA graphics card with a G-SYNC or G-SYNC Compatible display.
 
-Uncheck Start with Windows, choose Exit, then delete the EXE.
+## Report a problem or uninstall
 
-## Build
+To report a problem, open an issue with your NVIDIA driver version, the output of `GsyncStatusTrayToggle.exe /list | more`, and the exit code if a command failed.
 
-MSVC x64 and a Windows 11 SDK, from an x64 Native Tools Command Prompt:
-
-```
-cl /nologo /O2 /MT /EHsc /std:c++17 /utf-8 /W4 /WX /analyze /DUNICODE tests\GsyncLogicTests.cpp
-GsyncLogicTests.exe
-rc /nologo GsyncStatusTrayToggle.rc
-cl /nologo /O2 /GL /MT /EHsc /std:c++17 /utf-8 /W4 /WX /analyze /analyze:external- /Brepro /DUNICODE /external:anglebrackets /external:W0 /external:I nvapi\include GsyncStatusTrayToggle.cpp GsyncStatusTrayToggle.res /link /SUBSYSTEM:WINDOWS /MACHINE:X64 /LTCG /OPT:REF /OPT:ICF /MANIFEST:NO /DEPENDENTLOADFLAG:0x800 /Brepro /LIBPATH:nvapi\lib\amd64 nvapi64.lib user32.lib shell32.lib advapi32.lib gdi32.lib dwmapi.lib shcore.lib cfgmgr32.lib
-```
-
-The build is reproducible: the same source, compiler version and command give the same SHA-256. GitHub builds and tests every change. How the code is organized: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-The NVAPI headers and library are included in `nvapi\` ([NVIDIA/nvapi](https://github.com/NVIDIA/nvapi), MIT license).
-
-## How it works
-
-The tray reads G-SYNC - Application Mode in the NVIDIA global profile through NVAPI. It updates when NVIDIA saves its settings in `%ProgramData%\NVIDIA Corporation\Drs`, which happens for every change, from the NVIDIA Control Panel or any other tool. No administrator rights are needed.
-
-A change writes these settings in the NVIDIA global profile through NVAPI, in the same order as the NVIDIA Control Panel:
-
-| Setting (NVIDIA Profile Inspector) | ID | Off | Fullscreen | Fullscreen + Windowed |
-| --- | --- | --- | --- | --- |
-| G-SYNC - Application Mode | `0x1194F158` | 0 | 1 | 2 |
-| G-SYNC - Application State | `0x10A879CF` | 4 | 0 | 0 |
-| G-SYNC - Global Feature | `0x1094F157` | 0 | 1 | 1 |
-| G-SYNC - Global Mode | `0x1094F1F7` | 0 | 1 | 2 |
-| Preferred Refreshrate | `0x0064B541` | 0 | 1 | 1 |
-
-When G-SYNC is turned on or off, the driver disconnects and reconnects the display. The app waits for it to come back, redraws the displays once, and restores their refresh rate if needed. The Control Panel toggles virtual resolution support instead, which redraws twice and, done from another app, often drops VRR for a moment. A change takes about 3.5 seconds and the screen blinks once.
-
-The choice for a display model lives where the NVIDIA Control Panel keeps it: a hidden NVIDIA profile named after the EDID manufacturer and product codes, such as `0x2D4C:0x713F`, with one application of the same name in lower case, setting `0x106D5CFF` (hide the profile) at 1, and `0x1194F158` at 1 when G-SYNC is allowed or 0 when it is not. The driver reads this profile only when the display reconnects, so the app also applies the choice to each display of the model right away through NVAPI, as the Control Panel does, then checks it once the display is back.
-
-The selected mode is stored in `HKCU\Software\GsyncStatusTrayToggle`. Start with Windows uses the standard `Run` key.
-
-## AI disclosure
-
-This app was built with the help of AI (Claude, by Anthropic) under the direction of the author.
+To uninstall, uncheck **Start with Windows**, choose **Exit**, then delete the GsyncStatusTrayToggle folder and, if you want, `HKCU\Software\GsyncStatusTrayToggle`. The choices made under **Allow G-SYNC** stay in the NVIDIA settings, as if made in the NVIDIA Control Panel.
 
 ## License
 
 MIT, see [LICENSE](LICENSE). NVAPI is distributed under NVIDIA's MIT license, see [NOTICE.txt](NOTICE.txt). The icon letters are based on the [Oxanium](https://github.com/sevmeyer/oxanium) font (SIL Open Font License 1.1).
 
-NVIDIA and G-SYNC are trademarks or registered trademarks of NVIDIA Corporation.
+NVIDIA and G-SYNC are trademarks or registered trademarks of NVIDIA Corporation. GsyncStatusTrayToggle is not affiliated with NVIDIA.
+
+## AI disclosure
+
+This app was built with the help of AI (Claude, by Anthropic) under the direction of the author.

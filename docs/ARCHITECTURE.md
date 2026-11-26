@@ -65,10 +65,10 @@ The icon shows Application Mode from the global profile. While G-SYNC is on, the
 
 ## Command line
 
-`/off`, `/fs`, `/fsw`, `/allow NAME` and `/disallow NAME` run one change without the tray and return an exit code, listed in the README and in `GsyncLogic.h`. Any other argument returns 64. The command line shows no message, so scripts never wait on a dialog.
+`/off`, `/fs`, `/fsw`, `/allow NAME` and `/disallow NAME` run one change without the tray and return an exit code, listed in [ADVANCED.md](ADVANCED.md#command-line) and in `GsyncLogic.h`. Any other argument returns 64. The command line shows no message, so scripts never wait on a dialog.
 
-`/list` writes a table to the redirected output, or else to the console of the command prompt that started it. The program stays windowed so the tray never opens a console; the cost is that an interactive prompt does not wait for it, hence `| more` in the README.
+`/list` writes a table to the redirected output, or else to the console of the command prompt that started it. The program stays windowed so the tray never opens a console; the cost is that an interactive prompt does not wait for it, hence `| more` in the README and in [ADVANCED.md](ADVANCED.md#command-line).
 
 ## Tests
 
-`GsyncLogicTests.exe` checks the command-line parsing, the five values of each plan, every click, menu and command decision, the exit code values, the names of the watched files, the model codes and profile names, the grouping and matching of display models, the `/list` text and the tooltip. The README commands and GitHub Actions build and run it before the app.
+`GsyncLogicTests.exe` checks the command-line parsing, the five values of each plan, every click, menu and command decision, the exit code values, the names of the watched files, the model codes and profile names, the grouping and matching of display models, the `/list` text and the tooltip. The commands in [ADVANCED.md](ADVANCED.md#build) and GitHub Actions build and run it before the app.
